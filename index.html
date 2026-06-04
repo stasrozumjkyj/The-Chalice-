@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chalice Restaurant | Oshkosh, WI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Основна палітра: аристократичне дерево, золото, крем */
+        :root {
+            --dark-wood: #2A1A12;
+            --light-wood: #3D2B1F;
+            --gold: #D4AF37;
+            --cream: #FDFBF7;
+            --text-muted: #C8B195;
+            --accent-wine: #58181A;
+            --seat-free: #4CAF50;
+            --seat-occupied: #9E2A2B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-wood);
+            color: var(--cream);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        /* Хедер */
+        header {
+            background-color: rgba(26, 15, 10, 0.95);
+            border-bottom: 1px solid var(--gold);
+            padding: 20px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            background-color: var(--accent-wine);
+            color: var(--cream);
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border: 1px solid var(--gold);
+            border-radius: 3px;
+        }
+
+        /* Геро-секція */
+        .hero {
+            padding: 100px 5% 60px 5%;
+            text-align: center;
+            background: linear-gradient(rgba(42, 26, 18, 0.8), rgba(42, 26, 18, 0.95)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1974&auto=format&fit=crop') center/cover;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* Спільні стилі для кнопок */
+        .btn {
+            background-color: var(--gold);
+            color: var(--dark-wood);
+            padding: 12px 30px;
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: var(--cream);
+            color: var(--dark-wood);
+            box-shadow: 0 0 15px rgba(214, 175, 55, 0.4);
+        }
+
+        /* Секція інформації */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 60px 5%;
+            background-color: var(--light-wood);
+        }
+
+        .info-card {
+            background: rgba(26, 15, 10, 0.5);
+            padding: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .info-card h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .route-btn {
+            background-color: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        /* ФІШКА 1: Конструктор вечора */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            padding-top: 60px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .constructor-container {
+            max-width: 1000px;
+            margin: 0 auto 60px auto;
+            padding: 0 5%;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid var(--text-muted);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--gold);
+            color: var(--dark-wood);
+            border-color: var(--gold);
+        }
+
+        .experience-display {
+            background: var(--light-wood);
+            border: 1px solid var(--gold);
+            padding: 40px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .experience-details {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .experience-details h3 {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .experience-menu {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .experience-menu li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .experience-menu li::before {
+            content: "•";
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* ФІШКА 2: Карта залу */
+        .map-section {
+            background-color: rgba(26, 15, 10, 0.4);
+            padding: 60px 5%;
+        }
+
+        .hall-map {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--light-wood);
+            border: 3px solid var(--gold);
+            border-radius: 8px;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            justify-items: center;
+            position: relative;
+        }
+
+        .stage-wall {
+            grid-column: span 4;
+            width: 80%;
+            background: var(--dark-wood);
+            text-align: center;
+            padding: 10px;
+            border: 1px dashed var(--gold);
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .table-item {
+            width: 80px;
+            height: 80px;
+            background: var(--seat-free);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .table-item.occupied {
+            background: var(--seat-occupied);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .table-item span {
+            font-size: 0.7rem;
+            font-weight: normal;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .table-item:not(.occupied):hover {
+            transform: scale(1.1);
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(214, 175, 55, 0.5);
+        }
+
+        .table-item.selected {
+            background: var(--gold);
+            color: var(--dark-wood);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(214, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(214, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(214, 175, 55, 0); }
+        }
+
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+        }
+
+        /* Форма бронювання */
+        .booking-form-container {
+            max-width: 500px;
+            margin: 30px auto 0 auto;
+            display: none;
+            background: var(--light-wood);
+            padding: 30px;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            background: var(--dark-wood);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        /* Футер */
+        footer {
+            background: #1A0F0A;
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        /* Адаптивність */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.3rem; }
+            .experience-display { text-align: center; justify-content: center; }
+            .experience-menu li { padding-left: 0; }
+            .experience-menu li::before { display: none; }
+            .hall-map { grid-template-columns: repeat(2, 1fr); }
+            .stage-wall { grid-column: span 2; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">The Chalice</div>
+        <div class="status-badge">Closed • Opens at 11:00 AM</div>
+    </header>
+
+    <section class="hero">
+        <h1>Sophisticated Dining</h1>
+        <p>Experience the legendary Tenderloin Sandwich, premium Sirloin Steaks, and our famous Bloody Mary in an atmosphere of timeless aristocratic comfort.</p>
+        <a href="#constructor" class="btn">Plan Your Evening</a>
+    </section>
+
+    <section class="info-grid">
+        <div class="info-card">
+            <h3>Our Location</h3>
+            <p>1741 N Main St, Oshkosh, WI 54901<br>United States</p>
+            
+            <a href="https://www.google.com/maps/dir/?api=1&destination=The+Chalice+1741+N+Main+St+Oshkosh+WI+54901" 
+               target="_blank" 
+               class="btn route-btn">
+               🗺️ Get Route on Phone
+            </a>
+        </div>
+        <div class="info-card">
+            <h3>Contacts & Info</h3>
+            <p><strong>Phone:</strong> +1 920-233-4400</p>
+            <p><strong>Average Bill:</strong> $10 – $20 per person</p>
+        </div>
+        <div class="info-card">
+            <h3>Features</h3>
+            <p>✓ Dine-in experience</p>
+            <p>✓ Curbside pickup</p>
+            <p>✓ No-contact delivery</p>
+        </div>
+    </section>
+
+    <section id="constructor" class="constructor-container">
+        <h2 class="section-title">Design Your Evening</h2>
+        <p class="section-subtitle">Skip the static menu. Choose your mood, and we will craft the perfect dining set.</p>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchExperience('romantic')">❤️ Romantic Date</button>
+            <button class="tab-btn" onclick="switchExperience('friends')">🥂 Night with Friends</button>
+            <button class="tab-btn" onclick="switchExperience('family')">👨‍👩‍👧 Family Dinner</button>
+        </div>
+
+        <div class="experience-display" id="experience-display">
+            <div class="experience-details">
+                <h3 id="exp-title">Romantic Date Set</h3>
+                <p id="exp-desc" style="color: var(--text-muted); margin-bottom: 15px;">A quiet atmosphere, dim lights, and a exquisite pairing for two.</p>
+                <ul class="experience-menu" id="exp-menu">
+                    <li>2 Signature Bloody Mary cocktails</li>
+                    <li>Premium Sirloin Steak cooked to your preference</li>
+                    <li>Complimentary aristocratic dessert from the Chef</li>
+                </ul>
+                <div class="price-tag" id="exp-price">Est. Price: $35 - $45</div>
+            </div>
+            <div>
+                <a href="#booking-section" class="btn" onclick="preSelectExperience()">Book This Set</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking-section" class="map-section">
+        <h2 class="section-title">Select Your Perfect Table</h2>
+        <p class="section-subtitle">Click on any green table near the window or in a cozy corner to reserve it instantly.</p>
+
+        <div class="hall-map">
+            <div class="stage-wall">Main Street View (Large Windows)</div>
+            
+            <div class="table-item" id="table-1" onclick="selectTable(1)">📍 T-1 <span>Window</span></div>
+            <div class="table-item occupied">🔒 T-2 <span>Occupied</span></div>
+            <div class="table-item" id="table-3" onclick="selectTable(3)">📍 T-3 <span>Window</span></div>
+            <div class="table-item" id="table-4" onclick="selectTable(4)">🛋️ T-4 <span>Sofa</span></div>
+            
+            <div class="table-item occupied">🔒 T-5 <span>Occupied</span></div>
+            <div class="table-item" id="table-6" onclick="selectTable(6)">🍷 T-6 <span>Cozy Corner</span></div>
+            <div class="table-item" id="table-7" onclick="selectTable(7)">🛋️ T-7 <span>Sofa</span></div>
+            <div class="table-item" id="table-8" onclick="selectTable(8)">📍 T-8 <span>Center</span></div>
+        </div>
+
+        <div class="map-legend">
+            <div class="legend-item"><div class="legend-color" style="background: var(--seat-free);"></div> Available</div>
+            <div class="legend-item"><div class="legend-color" style="background: var(--seat-occupied);"></div> Reserved</div>
+            <div class="legend-item"><div class="legend-color" style="background: var(--gold);"></div> Selected</div>
+        </div>
+
+        <div class="booking-form-container" id="booking-form">
+            <h3 style="color: var(--gold); text-align: center; margin-bottom: 20px;">Complete Your Reservation</h3>
+            <form onsubmit="confirmBooking(event)">
+                <div class="form-group">
+                    <label>Selected Table:</label>
+                    <input type="text" id="form-table-num" readonly style="color: var(--gold); font-weight: bold;">
+                </div>
+                <div class="form-group">
+                    <label>Selected Package / Mood:</label>
+                    <input type="text" id="form-package" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Your Name:</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number:</label>
+                    <input type="tel" required placeholder="+1 920-000-0000">
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Confirm Table & Experience</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 The Chalice Restaurant. Authentic Hospitality in Oshkosh, WI.</p>
+    </footer>
+
+    <script>
+        // Дані для конструктора вечора
+        const experiences = {
+            romantic: {
+                title: "Romantic Date Set",
+                desc: "A quiet atmosphere, dim lights, and an exquisite pairing for two.",
+                menu: ["2 Signature Bloody Mary cocktails", "Premium Sirloin Steak cooked to perfection", "Complimentary aristocratic dessert"],
+                price: "Est. Price: $35 - $45"
+            },
+            friends: {
+                title: "Night with Friends",
+                desc: "Energetic, fulfilling, and perfect for catching up over fantastic food.",
+                menu: ["Famous Tenderloin Sandwiches (Cheese added) for everyone", "Crispy appetizers plate to share", "Craft beers or Bloody Mary round"],
+                price: "Est. Price: $15 - $25 per person"
+            },
+            family: {
+                title: "Family Dinner Set",
+                desc: "Warm atmosphere with comforting, traditional tastes that everyone will love.",
+                menu: ["Bowls of fantastic Chicken Dumpling Soup", "Classic Roast Beef Sandwiches", "Warm homemade pies for kids & adults"],
+                price: "Est. Price: $40 - $60 total"
+            }
+        };
+
+        let currentExperience = "Romantic Date Set";
+        let selectedTableId = null;
+
+        // Перемикання в конструкторі вечора
+        function switchExperience(type) {
+            // Зміна активного класу вкладки
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Оновлення контенту
+            const exp = experiences[type];
+            document.getElementById('exp-title').innerText = exp.title;
+            document.getElementById('exp-desc').innerText = exp.desc;
+            currentExperience = exp.title;
+
+            const menuList = document.getElementById('exp-menu');
+            menuList.innerHTML = "";
+            exp.menu.forEach(item => {
+                const li = document.createElement('li');
+                li.innerText = item;
+                menuList.appendChild(li);
+            });
+
+            document.getElementById('exp-price').innerText = exp.price;
+            document.getElementById('form-package').value = currentExperience;
+        }
+
+        function preSelectExperience() {
+            document.getElementById('form-package').value = currentExperience;
+        }
+
+        // Логіка вибору столу на карті залу
+        function selectTable(num) {
+            // Зняти виділення з попереднього столу
+            document.querySelectorAll('.table-item').forEach(item => item.classList.remove('selected'));
+            
+            // Виділити новий
+            const table = document.getElementById(`table-${num}`);
+            table.classList.add('selected');
+            selectedTableId = num;
+
+            // Заповнити форму та показати її
+            document.getElementById('form-table-num').value = `Table №${num}`;
+            document.getElementById('form-package').value = currentExperience;
+            
+            const formContainer = document.getElementById('booking-form');
+            formContainer.style.display = 'block';
+            formContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Сабміт форми бронювання
+        function confirmBooking(event) {
+            event.preventDefault();
+            alert(`Thank you! Your booking for Table №${selectedTableId} with "${currentExperience}" package has been successfully sent. We are waiting for you at The Chalice!`);
+            location.reload();
+        }
+    </script>
+</body>
+</html>
