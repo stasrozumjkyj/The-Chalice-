@@ -7,7 +7,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
     
     <style>
-        /* Основна палітра: аристократичне дерево, золото, крем */
         :root {
             --dark-wood: #2A1A12;
             --light-wood: #3D2B1F;
@@ -37,7 +36,6 @@
             letter-spacing: 2px;
         }
 
-        /* Хедер */
         header {
             background-color: rgba(26, 15, 10, 0.95);
             border-bottom: 1px solid var(--gold);
@@ -66,7 +64,6 @@
             border-radius: 3px;
         }
 
-        /* Геро-секція */
         .hero {
             padding: 100px 5% 60px 5%;
             text-align: center;
@@ -87,7 +84,6 @@
             margin: 0 auto 30px auto;
         }
 
-        /* Спільні стилі для кнопок */
         .btn {
             background-color: var(--gold);
             color: var(--dark-wood);
@@ -111,7 +107,6 @@
             box-shadow: 0 0 15px rgba(214, 175, 55, 0.4);
         }
 
-        /* Секція інформації */
         .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -141,7 +136,6 @@
             width: 100%;
         }
 
-        /* ФІШКА 1: Конструктор вечора */
         .section-title {
             text-align: center;
             font-size: 2.2rem;
@@ -157,6 +151,7 @@
             font-style: italic;
         }
 
+        /* Конструктор вечора */
         .constructor-container {
             max-width: 1000px;
             margin: 0 auto 60px auto;
@@ -237,10 +232,39 @@
             margin-bottom: 15px;
         }
 
-        /* ФІШКА 2: Карта залу */
+        /* НОВА ОНОВЛЕНА КАРТА ТА ЖИВИЙ РАДАР */
         .map-section {
             background-color: rgba(26, 15, 10, 0.4);
             padding: 60px 5%;
+        }
+
+        .live-tracker-box {
+            max-width: 700px;
+            margin: 0 auto 25px auto;
+            background: var(--accent-wine);
+            border: 1px solid var(--gold);
+            padding: 15px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .radar-pulse {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: #ff3333;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: radar-flash 1s infinite alternate;
+        }
+
+        @keyframes radar-flash {
+            from { opacity: 0.3; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1.2); }
         }
 
         .hall-map {
@@ -273,7 +297,6 @@
         .table-item {
             width: 80px;
             height: 80px;
-            background: var(--seat-free);
             color: white;
             display: flex;
             flex-direction: column;
@@ -282,15 +305,13 @@
             cursor: pointer;
             border-radius: 8px;
             font-weight: bold;
-            transition: 0.3s;
+            transition: all 0.4s ease;
             border: 2px solid transparent;
         }
 
-        .table-item.occupied {
-            background: var(--seat-occupied);
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
+        /* Динамічні класи стану столів */
+        .table-item.status-free { background: var(--seat-free); }
+        .table-item.status-occupied { background: var(--seat-occupied); }
 
         .table-item span {
             font-size: 0.7rem;
@@ -299,22 +320,15 @@
             margin-top: 2px;
         }
 
-        .table-item:not(.occupied):hover {
-            transform: scale(1.1);
+        .table-item:hover {
+            transform: scale(1.08);
             border-color: var(--gold);
-            box-shadow: 0 0 10px rgba(214, 175, 55, 0.5);
         }
 
         .table-item.selected {
-            background: var(--gold);
-            color: var(--dark-wood);
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(214, 175, 55, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(214, 175, 55, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(214, 175, 55, 0); }
+            background: var(--gold) !important;
+            color: var(--dark-wood) !important;
+            box-shadow: 0 0 15px var(--gold);
         }
 
         .map-legend {
@@ -337,7 +351,6 @@
             border-radius: 3px;
         }
 
-        /* Форма бронювання */
         .booking-form-container {
             max-width: 500px;
             margin: 30px auto 0 auto;
@@ -373,7 +386,6 @@
             border-color: var(--gold);
         }
 
-        /* Футер */
         footer {
             background: #1A0F0A;
             text-align: center;
@@ -383,7 +395,6 @@
             border-top: 1px solid rgba(212, 175, 55, 0.1);
         }
 
-        /* Адаптивність */
         @media (max-width: 600px) {
             .hero h1 { font-size: 2.3rem; }
             .experience-display { text-align: center; justify-content: center; }
@@ -411,7 +422,6 @@
         <div class="info-card">
             <h3>Our Location</h3>
             <p>1741 N Main St, Oshkosh, WI 54901<br>United States</p>
-            
             <a href="https://www.google.com/maps/dir/?api=1&destination=The+Chalice+1741+N+Main+St+Oshkosh+WI+54901" 
                target="_blank" 
                class="btn route-btn">
@@ -444,7 +454,7 @@
         <div class="experience-display" id="experience-display">
             <div class="experience-details">
                 <h3 id="exp-title">Romantic Date Set</h3>
-                <p id="exp-desc" style="color: var(--text-muted); margin-bottom: 15px;">A quiet atmosphere, dim lights, and a exquisite pairing for two.</p>
+                <p id="exp-desc" style="color: var(--text-muted); margin-bottom: 15px;">A quiet atmosphere, dim lights, and an exquisite pairing for two.</p>
                 <ul class="experience-menu" id="exp-menu">
                     <li>2 Signature Bloody Mary cocktails</li>
                     <li>Premium Sirloin Steak cooked to your preference</li>
@@ -458,36 +468,50 @@
         </div>
     </section>
 
+    <!-- СЕКЦІЯ РАДАРУ ТА ЖИВОЇ КАРТИ -->
     <section id="booking-section" class="map-section">
-        <h2 class="section-title">Select Your Perfect Table</h2>
-        <p class="section-subtitle">Click on any green table near the window or in a cozy corner to reserve it instantly.</p>
+        <h2 class="section-title">Live Hall Occupancy Tracker</h2>
+        <p class="section-subtitle">Our smart system simulates current floor traffic. Pick a free spot or join the priority waitlist for occupied ones.</p>
 
-        <div class="hall-map">
+        <!-- Інформаційне вікно розумного радару -->
+        <div class="live-tracker-box">
+            <div>
+                <span class="radar-pulse"></span>
+                <strong>Live Hall Status:</strong> <span id="occupancy-rate">75%</span> Capacity Full.
+            </div>
+            <div id="live-timer" style="font-size: 0.85rem; opacity: 0.8;">Next floor status update in: 45s</div>
+        </div>
+
+        <div class="hall-map" id="map-container">
             <div class="stage-wall">Main Street View (Large Windows)</div>
             
-            <div class="table-item" id="table-1" onclick="selectTable(1)">📍 T-1 <span>Window</span></div>
-            <div class="table-item occupied">🔒 T-2 <span>Occupied</span></div>
-            <div class="table-item" id="table-3" onclick="selectTable(3)">📍 T-3 <span>Window</span></div>
-            <div class="table-item" id="table-4" onclick="selectTable(4)">🛋️ T-4 <span>Sofa</span></div>
-            
-            <div class="table-item occupied">🔒 T-5 <span>Occupied</span></div>
-            <div class="table-item" id="table-6" onclick="selectTable(6)">🍷 T-6 <span>Cozy Corner</span></div>
-            <div class="table-item" id="table-7" onclick="selectTable(7)">🛋️ T-7 <span>Sofa</span></div>
-            <div class="table-item" id="table-8" onclick="selectTable(8)">📍 T-8 <span>Center</span></div>
+            <!-- Столи генеруються динамічно скриптом, щоб імітувати реальний час -->
+            <div class="table-item" id="table-1" onclick="handleTableClick(1, 'Window')"></div>
+            <div class="table-item" id="table-2" onclick="handleTableClick(2, 'Window')"></div>
+            <div class="table-item" id="table-3" onclick="handleTableClick(3, 'Window')"></div>
+            <div class="table-item" id="table-4" onclick="handleTableClick(4, 'Sofa')"></div>
+            <div class="table-item" id="table-5" onclick="handleTableClick(5, 'Sofa')"></div>
+            <div class="table-item" id="table-6" onclick="handleTableClick(6, 'Cozy Corner')"></div>
+            <div class="table-item" id="table-7" onclick="handleTableClick(7, 'Cozy Corner')"></div>
+            <div class="table-item" id="table-8" onclick="handleTableClick(8, 'Center Lounge')"></div>
         </div>
 
         <div class="map-legend">
-            <div class="legend-item"><div class="legend-color" style="background: var(--seat-free);"></div> Available</div>
-            <div class="legend-item"><div class="legend-color" style="background: var(--seat-occupied);"></div> Reserved</div>
-            <div class="legend-item"><div class="legend-color" style="background: var(--gold);"></div> Selected</div>
+            <div class="legend-item"><div class="legend-color" style="background: var(--seat-free);"></div> Available Right Now</div>
+            <div class="legend-item"><div class="legend-color" style="background: var(--seat-occupied);"></div> Busy (Join Waitlist)</div>
+            <div class="legend-item"><div class="legend-color" style="background: var(--gold);"></div> Your Target</div>
         </div>
 
         <div class="booking-form-container" id="booking-form">
-            <h3 style="color: var(--gold); text-align: center; margin-bottom: 20px;">Complete Your Reservation</h3>
+            <h3 id="form-heading" style="color: var(--gold); text-align: center; margin-bottom: 20px;">Complete Your Reservation</h3>
             <form onsubmit="confirmBooking(event)">
                 <div class="form-group">
-                    <label>Selected Table:</label>
+                    <label>Target Area:</label>
                     <input type="text" id="form-table-num" readonly style="color: var(--gold); font-weight: bold;">
+                </div>
+                <div class="form-group">
+                    <label>Action Type:</label>
+                    <input type="text" id="form-action-type" readonly style="text-transform: uppercase; font-weight: bold;">
                 </div>
                 <div class="form-group">
                     <label>Selected Package / Mood:</label>
@@ -501,7 +525,7 @@
                     <label>Phone Number:</label>
                     <input type="tel" required placeholder="+1 920-000-0000">
                 </div>
-                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Confirm Table & Experience</button>
+                <button type="submit" id="form-submit-btn" class="btn" style="width: 100%; margin-top: 10px;">Confirm Now</button>
             </form>
         </div>
     </section>
@@ -511,7 +535,6 @@
     </footer>
 
     <script>
-        // Дані для конструктора вечора
         const experiences = {
             romantic: {
                 title: "Romantic Date Set",
@@ -535,14 +558,100 @@
 
         let currentExperience = "Romantic Date Set";
         let selectedTableId = null;
+        let tableStates = {}; // Зберігатиме стани тут
 
-        // Перемикання в конструкторі вечора
+        // Розумна генерація стану столів на основі реального часу користувача
+        function initializeLiveRadar() {
+            const currentHour = new Date().getHours();
+            let busyChance = 0.4; // 40% базовий шанс вдень
+
+            // Якщо вечір (час вечері), штучно підвищуємо завантаженість залу
+            if (currentHour >= 17 && currentHour <= 22) {
+                busyChance = 0.75; // 75% столів зайнято ввечері
+            }
+
+            let occupiedCount = 0;
+
+            for (let i = 1; i <= 8; i++) {
+                const isOccupied = Math.random() < busyChance;
+                tableStates[i] = isOccupied ? 'occupied' : 'free';
+                
+                const tableEl = document.getElementById(`table-${i}`);
+                if (isOccupied) {
+                    tableEl.className = "table-item status-occupied";
+                    tableEl.innerHTML = `🔒 T-${i} <span style="color:#ffcccc;">Busy</span>`;
+                    occupiedCount++;
+                } else {
+                    tableEl.className = "table-item status-free";
+                    tableEl.innerHTML = `📍 T-${i} <span style="color:#ccffcc;">Free</span>`;
+                }
+            }
+
+            // Виведення відсотка завантаженості
+            const rate = Math.round((occupiedCount / 8) * 100);
+            document.getElementById('occupancy-rate').innerText = `${rate}%`;
+        }
+
+        // Таймер зворотного відліку "оновлення радару" для реалістичності
+        let timeLeft = 45;
+        setInterval(() => {
+            timeLeft--;
+            if (timeLeft <= 0) {
+                timeLeft = 60;
+                // М'яко змінюємо один випадковий стіл, наче хтось пішов або прийшов
+                const randomTable = Math.floor(Math.random() * 8) + 1;
+                if(randomTable !== selectedTableId) { // Не чіпаємо вибраний стіл користувача
+                    tableStates[randomTable] = tableStates[randomTable] === 'free' ? 'occupied' : 'free';
+                    const tableEl = document.getElementById(`table-${randomTable}`);
+                    if (tableStates[randomTable] === 'occupied') {
+                        tableEl.className = "table-item status-occupied";
+                        tableEl.innerHTML = `🔒 T-${randomTable} <span style="color:#ffcccc;">Busy</span>`;
+                    } else {
+                        tableEl.className = "table-item status-free";
+                        tableEl.innerHTML = `📍 T-${randomTable} <span style="color:#ccffcc;">Free</span>`;
+                    }
+                }
+            }
+            document.getElementById('live-timer').innerText = `Next floor status update in: ${timeLeft}s`;
+        }, 1000);
+
+        // Обробка кліку на столик (Вільний чи Зайнятий)
+        function handleTableClick(num, typeName) {
+            document.querySelectorAll('.table-item').forEach(item => item.classList.remove('selected'));
+            
+            const clickedTable = document.getElementById(`table-${num}`);
+            clickedTable.classList.add('selected');
+            selectedTableId = num;
+
+            const isOccupied = tableStates[num] === 'occupied';
+            const formContainer = document.getElementById('booking-form');
+            
+            // Заповнення полів форми залежно від статусу
+            document.getElementById('form-table-num').value = `Table №${num} (${typeName})`;
+            document.getElementById('form-package').value = currentExperience;
+
+            if (isOccupied) {
+                // АЛЬТЕРНАТИВА: Якщо стіл зайнятий, пропонуємо Пріоритетну чергу
+                document.getElementById('form-heading').innerText = "Join Priority Waitlist";
+                document.getElementById('form-action-type').value = "Next Available Slot / Notification";
+                document.getElementById('form-action-type').style.color = "var(--seat-occupied)";
+                document.getElementById('form-submit-btn').innerText = "Get Notified When Free";
+            } else {
+                // Звичайне бронювання вільного столу
+                document.getElementById('form-heading').innerText = "Complete Your Reservation";
+                document.getElementById('form-action-type').value = "Instant Table Lock";
+                document.getElementById('form-action-type').style.color = "var(--seat-free)";
+                document.getElementById('form-submit-btn').innerText = "Confirm Table & Experience";
+            }
+
+            formContainer.style.display = 'block';
+            formContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
         function switchExperience(type) {
-            // Зміна активного класу вкладки
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             event.target.classList.add('active');
 
-            // Оновлення контенту
             const exp = experiences[type];
             document.getElementById('exp-title').innerText = exp.title;
             document.getElementById('exp-desc').innerText = exp.desc;
@@ -564,31 +673,15 @@
             document.getElementById('form-package').value = currentExperience;
         }
 
-        // Логіка вибору столу на карті залу
-        function selectTable(num) {
-            // Зняти виділення з попереднього столу
-            document.querySelectorAll('.table-item').forEach(item => item.classList.remove('selected'));
-            
-            // Виділити новий
-            const table = document.getElementById(`table-${num}`);
-            table.classList.add('selected');
-            selectedTableId = num;
-
-            // Заповнити форму та показати її
-            document.getElementById('form-table-num').value = `Table №${num}`;
-            document.getElementById('form-package').value = currentExperience;
-            
-            const formContainer = document.getElementById('booking-form');
-            formContainer.style.display = 'block';
-            formContainer.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // Сабміт форми бронювання
         function confirmBooking(event) {
             event.preventDefault();
-            alert(`Thank you! Your booking for Table №${selectedTableId} with "${currentExperience}" package has been successfully sent. We are waiting for you at The Chalice!`);
+            const action = tableStates[selectedTableId] === 'occupied' ? "added to the priority waitlist" : "successfully booked";
+            alert(`Thank you! You have been ${action} for Table №${selectedTableId} with the "${currentExperience}" package. The Chalice team will text you confirmation within 5 minutes!`);
             location.reload();
         }
+
+        // Запуск радару при старті сторінки
+        window.onload = initializeLiveRadar;
     </script>
 </body>
 </html>
